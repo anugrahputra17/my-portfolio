@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "about": "Tentang",
+    "expertise": "Keahlian",
+    "experience": "Pengalaman",
+    "certifications": "Sertifikasi",
+    "contact": "Hubungi Saya"
+  },
+  "hero": {
+    "status": "Tersedia untuk Tantangan Baru",
+    "greeting": "Halo, saya",
+    "name": "Muhammad Anugrah Putra",
+    "badge": "Saat Ini: Mengoptimalkan QA Workflows",
+    "tagline": "IT Officer &amp; QA Automation Specialist yang menjembatani kesenjangan antara Teknologi, Kualitas, dan Bisnis. Saya merancang sistem otomatis yang andal dan menjaga lingkungan digital berkinerja tinggi.",
+    "cta": "Lihat Karya Saya",
+    "learnMore": "Download CV"
+  },
+  "about": {
+    "label": "01. LATAR BELAKANG",
+    "title": "Bergairah tentang Presisi dan Integritas Kode.",
+    "bio1": "Saya adalah lulusan Sistem Informasi dari <b>Universitas Gunadarma</b>, di mana saya meraih <b>IPK 3.71</b>. Latar belakang akademis saya memberikan fondasi yang kokoh dalam pengembangan teknis dan analisis bisnis.",
+    "bio2": "Saat ini, saya berspesialisasi dalam Quality Assurance dan IT Operations, memastikan perangkat lunak tidak hanya berfungsi—tetapi unggul. Pendekatan saya menggabungkan pengujian otomatis yang ketat dengan pola pikir strategis yang berfokus pada memberikan nilai bisnis melalui teknologi.",
+    "stats": {
+      "years": "2+",
+      "yearsLabel": "Tahun Pengalaman",
+      "projects": "10+",
+      "projectsLabel": "Proyek Selesai",
+      "certLabel": "Spesialis QA Bersertifikat"
+    }
+  },
+  "expertise": {
+    "label": "02. KEKUATAN INTI",
+    "title": "Keahlian Teknis",
+    "items": {
+      "pm": {
+        "title": "Project Management & Analysis",
+        "desc": "Mengoptimalkan alur kerja dan memastikan persyaratan selaras dengan arsitektur teknis.",
+        "tags": ["JIRA", "TRELLO", "SYSTEM ANALYST"]
+      },
+      "qa": {
+        "title": "Automation & QA",
+        "desc": "Membangun rangkaian pengujian yang tangguh untuk web, mobile, dan API untuk memastikan deployment tanpa cacat.",
+        "tags": ["KATALON", "CYPRESS", "POSTMAN", "JMETER"]
+      },
+      "dev": {
+        "title": "Development & Databases",
+        "desc": "Mengembangkan solusi backend yang kuat dan memelihara sistem database berintegritas tinggi.",
+        "tags": ["JAVASCRIPT", "NODE.JS", "SQL SERVER", "POSTGRESQL"]
+      }
+    }
+  },
+  "projects": {
+    "label": "03. KARYA TERPILIH",
+    "title": "Studi Kasus Unggulan",
+    "items": {
+      "qa": {
+        "icon": "rule_folder",
+        "badge": "Automated Testing",
+        "title": "QA Automation Framework",
+        "challenge": "Pengujian regresi manual sangat tidak efisien, membutuhkan 3 hari penuh per siklus dan menunda rilis produksi.",
+        "solution": "Merancang dan mengimplementasikan framework Katalon khusus dengan integrasi CI/CD dan pola pengujian berbasis data.",
+        "result": "Mengurangi waktu pengujian sebesar 80% dan kebocoran bug ke produksi sebesar 40%."
+      },
+      "api": {
+        "icon": "api",
+        "badge": "Middleware Dev",
+        "title": "Financial API Integration",
+        "challenge": "Feed data pasar real-time yang kritis tidak stabil, menyebabkan seringnya gangguan pada portal berita.",
+        "solution": "Mengembangkan lapisan middleware Node.js dengan circuit breaker, caching yang kuat, dan penanganan error yang cerdas.",
+        "result": "Mencapai uptime 99,9% dan peningkatan 2x dalam waktu respons data."
+      }
+    }
+  },
+  "experience": {
+    "label": "04. PERJALANAN PROFESIONAL",
+    "title": "Pengalaman Karir",
+    "items": {
+      "it-officer": {
+        "date": "2023 - Sekarang",
+        "role": "IT Officer",
+        "company": "PT. Elwilis Mitra Sejahtera",
+        "points": [
+          "Mengotomatiskan 80% siklus pengujian regresi menggunakan Katalon.",
+          "Meningkatkan throughput pengiriman Jira sebesar 25% melalui alur kerja yang dioptimalkan.",
+          "Menjaga uptime 99,9% untuk infrastruktur internal inti."
+        ]
+      },
+      "contractor": {
+        "date": "2022 - 2023",
+        "role": "Kontraktor Independen",
+        "company": "Keuangannews.id",
+        "points": [
+          "Mengembangkan komponen frontend responsif untuk portal berita keuangan.",
+          "Mengintegrasikan API data pasar real-time menggunakan Node.js."
+        ]
+      },
+      "dicoding": {
+        "date": "2021 - 2022",
+        "role": "Learning Path Program",
+        "company": "Dicoding Academy",
+        "points": [
+          "Menyelesaikan jalur Android Development & Cloud Computing.",
+          "Lulus dengan nilai terbaik pada Proyek Capstone."
+        ]
+      }
+    }
+  },
+  "certifications": {
+    "label": "05. KREDENSIAL",
+    "title": "Sertifikasi Terverifikasi",
+    "items": [
+      { "title": "Katalon Professional", "issuer": "Diterbitkan Jan 2025" },
+      { "title": "QA Automation (SQA)", "issuer": "Diterbitkan Okt 2024" },
+      { "title": "Katalon Practitioner", "issuer": "Diterbitkan Jul 2024" },
+      { "title": "JavaScript Algorithm", "issuer": "Diterbitkan 2023" },
+      { "title": "SQL for Data Science", "issuer": "Diterbitkan 2023" },
+      { "title": "System Analyst Pro", "issuer": "Diterbitkan 2022" }
+    ]
+  },
+  "cta": {
+    "title": "Siap mengoptimalkan kualitas perangkat lunak Anda?",
+    "subtitle": "Saat ini terbuka untuk peran QA senior dan peluang konsultasi TI. Mari diskusikan bagaimana saya dapat menghadirkan presisi ke infrastruktur teknis Anda.",
+    "button": "Hubungi Saya"
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Anugrah Putra. Dibangun dengan presisi.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "backToTop": "Kembali ke atas"
+  },
+  "home": {
+    "name": "Muhammad Anugrah Putra",
+    "role": "IT Officer & QA Automation Specialist",
+    "tagline": "Menjembatani kesenjangan antara Teknologi, Kualitas, dan Bisnis."
+  }
+}

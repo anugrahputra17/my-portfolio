@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "about": "About",
+    "expertise": "Expertise",
+    "experience": "Experience",
+    "certifications": "Certifications",
+    "contact": "Let's Connect"
+  },
+  "hero": {
+    "status": "Available for New Challenges",
+    "greeting": "Hi, I'm",
+    "name": "Muhammad Anugrah Putra",
+    "badge": "Currently: Optimizing QA Workflows",
+    "tagline": "IT Officer &amp; QA Automation Specialist bridging the gap between Tech, Quality, and Business. I engineer robust automated systems and maintain high-performance digital environments.",
+    "cta": "View My Work",
+    "learnMore": "Download CV"
+  },
+  "about": {
+    "label": "01. BACKGROUND",
+    "title": "Passionate about Precision and Code Integrity.",
+    "bio1": "I am an Information Systems graduate from <b>Gunadarma University</b>, where I achieved a <b>GPA of 3.71</b>. My academic background provided a solid foundation in both technical development and business analysis.",
+    "bio2": "Today, I specialize in Quality Assurance and IT Operations, ensuring that software doesn't just work—it excels. My approach combines rigorous automated testing with a strategic mindset focused on delivering business value through technology.",
+    "stats": {
+      "years": "2+",
+      "yearsLabel": "Years Experience",
+      "projects": "10+",
+      "projectsLabel": "Projects Delivered",
+      "certLabel": "Certified QA Specialist"
+    }
+  },
+  "expertise": {
+    "label": "02. CORE STRENGTHS",
+    "title": "Technical Expertise",
+    "items": {
+      "pm": {
+        "title": "Project Management & Analysis",
+        "desc": "Optimizing workflows and ensuring requirements align with technical architecture.",
+        "tags": ["JIRA", "TRELLO", "SYSTEM ANALYST"]
+      },
+      "qa": {
+        "title": "Automation & QA",
+        "desc": "Building resilient testing suites for web, mobile, and APIs to ensure zero-defect deployments.",
+        "tags": ["KATALON", "CYPRESS", "POSTMAN", "JMETER"]
+      },
+      "dev": {
+        "title": "Development & Databases",
+        "desc": "Developing robust backend solutions and maintaining high-integrity database systems.",
+        "tags": ["JAVASCRIPT", "NODE.JS", "SQL SERVER", "POSTGRESQL"]
+      }
+    }
+  },
+  "projects": {
+    "label": "03. SELECTED WORK",
+    "title": "Featured Case Studies",
+    "items": {
+      "qa": {
+        "icon": "rule_folder",
+        "badge": "Automated Testing",
+        "title": "QA Automation Framework",
+        "challenge": "Manual regression testing was highly inefficient, requiring 3 full days per cycle and delaying production releases.",
+        "solution": "Designed and implemented a custom Katalon framework with CI/CD integration and data-driven testing patterns.",
+        "result": "Reduced testing time by 80% and bug leakage to production by 40%."
+      },
+      "api": {
+        "icon": "api",
+        "badge": "Middleware Dev",
+        "title": "Financial API Integration",
+        "challenge": "Critical real-time market data feeds were unstable, causing frequent outages on the news portal.",
+        "solution": "Developed a Node.js middleware layer with circuit breakers, robust caching, and intelligent error handling.",
+        "result": "Achieved 99.9% uptime and a 2x improvement in data response time."
+      }
+    }
+  },
+  "experience": {
+    "label": "04. PROFESSIONAL JOURNEY",
+    "title": "Career Experience",
+    "items": {
+      "it-officer": {
+        "date": "2023 - Present",
+        "role": "IT Officer",
+        "company": "PT. Elwilis Mitra Sejahtera",
+        "points": [
+          "Automated 80% of regression testing cycles using Katalon.",
+          "Improved Jira delivery throughput by 25% through optimized workflow.",
+          "Maintained 99.9% uptime for core internal infrastructure."
+        ]
+      },
+      "contractor": {
+        "date": "2022 - 2023",
+        "role": "Independent Contractor",
+        "company": "Keuangannews.id",
+        "points": [
+          "Developed responsive frontend components for financial news portal.",
+          "Integrated real-time market data APIs using Node.js."
+        ]
+      },
+      "dicoding": {
+        "date": "2021 - 2022",
+        "role": "Learning Path Program",
+        "company": "Dicoding Academy",
+        "points": [
+          "Completed Android Development & Cloud Computing paths.",
+          "Graduated with top marks on Capstone Project."
+        ]
+      }
+    }
+  },
+  "certifications": {
+    "label": "05. CREDENTIALS",
+    "title": "Verified Certifications",
+    "items": [
+      { "title": "Katalon Professional", "issuer": "Issued Jan 2025" },
+      { "title": "QA Automation (SQA)", "issuer": "Issued Oct 2024" },
+      { "title": "Katalon Practitioner", "issuer": "Issued Jul 2024" },
+      { "title": "JavaScript Algorithm", "issuer": "Issued 2023" },
+      { "title": "SQL for Data Science", "issuer": "Issued 2023" },
+      { "title": "System Analyst Pro", "issuer": "Issued 2022" }
+    ]
+  },
+  "cta": {
+    "title": "Ready to optimize your software quality?",
+    "subtitle": "Currently open to senior-level QA roles and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
+    "button": "Say Hello"
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Anugrah Putra. Built for precision.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "backToTop": "Back to top"
+  },
+  "home": {
+    "name": "Muhammad Anugrah Putra",
+    "role": "IT Officer & QA Automation Specialist",
+    "tagline": "Bridging the gap between Tech, Quality, and Business."
+  }
+}
