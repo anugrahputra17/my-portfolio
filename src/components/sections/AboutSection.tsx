@@ -1,25 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export function AboutSection() {
   const t = useTranslations();
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("active");
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const els = ref.current?.querySelectorAll(".reveal");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const ref = useScrollReveal<HTMLElement>();
 
   return (
     <section id="about" ref={ref} className="bg-[#0f131d] py-24">
@@ -29,10 +15,10 @@ export function AboutSection() {
             <span className="mb-4 block font-mono text-xs tracking-widest text-emerald-400 uppercase">
               {t("about.label")}
             </span>
-            <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mb-6 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
               {t("about.title")}
             </h2>
-            <div className="space-y-4 text-base leading-relaxed text-gray-400">
+            <div className="space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">
               <p dangerouslySetInnerHTML={{ __html: t.raw("about.bio1") }} />
               <p>{t("about.bio2")}</p>
             </div>

@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
-import { ExpertiseSection } from "@/components/ExpertiseSection";
-import { ProjectsSection } from "@/components/ProjectsSection";
-import { ExperienceSection } from "@/components/ExperienceSection";
-import { CertificationsSection } from "@/components/CertificationsSection";
-import { CTASection } from "@/components/CTASection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { CertificationsSection } from "@/components/sections/CertificationsSection";
+import { CTASection } from "@/components/sections/CTASection";
 
 export async function generateMetadata() {
   const t = await getTranslations("home");

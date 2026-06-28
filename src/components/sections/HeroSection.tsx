@@ -1,25 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export function HeroSection() {
   const t = useTranslations();
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("active");
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const els = ref.current?.querySelectorAll(".reveal");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const ref = useScrollReveal<HTMLElement>();
 
   return (
     <section
@@ -36,7 +22,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="reveal mb-2 text-[40px] font-extrabold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h1 className="reveal mb-2 text-[40px] font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white md:text-6xl lg:text-7xl">
             {t("hero.greeting")}{" "}
             <span className="text-emerald-400">{t("hero.name")}</span>
           </h1>
@@ -48,7 +34,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <p className="reveal mb-8 max-w-2xl text-lg leading-relaxed text-gray-400">
+          <p className="reveal mb-8 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
             {t("hero.tagline")}
           </p>
 
@@ -59,7 +45,7 @@ export function HeroSection() {
                 e.preventDefault();
                 document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="flex items-center gap-2 rounded-xl bg-emerald-500 px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 rounded-xl bg-emerald-500 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-transform hover:scale-105 active:scale-95"
             >
               {t("hero.cta")}
               <span className="material-symbols-outlined">arrow_forward</span>
@@ -67,7 +53,7 @@ export function HeroSection() {
             <a
               href="/cv.pdf"
               download
-              className="rounded-xl border border-gray-600 px-8 py-4 text-sm font-bold text-white transition-colors hover:border-emerald-500 active:scale-95"
+              className="rounded-xl border border-gray-600 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-colors hover:border-emerald-500 active:scale-95"
             >
               {t("hero.learnMore")}
             </a>

@@ -15,7 +15,7 @@ export function Footer() {
               e.preventDefault();
               document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="mb-1 text-lg font-bold text-white"
+            className="mb-1 text-lg font-bold text-gray-900 dark:text-white"
           >
             M.A.P
           </a>
@@ -26,7 +26,7 @@ export function Footer() {
             href="https://www.linkedin.com/in/maputra/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 transition-colors hover:text-white"
+            className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-white"
           >
             {t("footer.linkedin")}
           </a>
@@ -34,7 +34,7 @@ export function Footer() {
             href="https://github.com/maputra"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 transition-colors hover:text-white"
+            className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-white"
           >
             {t("footer.github")}
           </a>
@@ -44,7 +44,7 @@ export function Footer() {
               e.preventDefault();
               document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="text-xs text-gray-500 transition-colors hover:text-white"
+            className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-white"
           >
             {t("footer.backToTop")}
           </a>

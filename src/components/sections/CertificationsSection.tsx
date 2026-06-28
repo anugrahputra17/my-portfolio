@@ -1,25 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export function CertificationsSection() {
   const t = useTranslations();
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("active");
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const els = ref.current?.querySelectorAll(".reveal");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const ref = useScrollReveal<HTMLElement>();
 
   const items = t.raw("certifications.items") as Array<{ title: string; issuer: string }>;
 
@@ -30,7 +16,7 @@ export function CertificationsSection() {
           <span className="mb-4 block font-mono text-xs tracking-widest text-emerald-400 uppercase">
             {t("certifications.label")}
           </span>
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             {t("certifications.title")}
           </h2>
         </div>
@@ -47,7 +33,7 @@ export function CertificationsSection() {
                 </span>
               </div>
               <div>
-                <h5 className="text-lg font-semibold leading-tight text-white">
+                <h5 className="text-lg font-semibold leading-tight text-gray-900 dark:text-white">
                   {cert.title}
                 </h5>
                 <p className="text-xs text-gray-500">{cert.issuer}</p>

@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { ThemeToggle } from "./ThemeToggle";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "@/components/core/ThemeToggle";
+import { LanguageSwitcher } from "@/components/core/LanguageSwitcher";
 
 const navLinks = ["about", "expertise", "experience", "certifications"];
 
@@ -29,15 +29,15 @@ export function Navbar() {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0b0f19]/95 backdrop-blur-xl border-b border-gray-800/30 shadow-xl"
-          : "bg-[#0b0f19]/80 backdrop-blur-xl"
+          ? "bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800/30 shadow-xl"
+          : "bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-xl"
       } h-20`}
     >
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6 lg:px-8">
         <a
           href="#home"
           onClick={(e) => handleNav(e, "home")}
-          className="text-lg font-bold tracking-tighter text-white"
+          className="text-lg font-bold tracking-tighter text-gray-900 dark:text-white"
         >
           M.A.P
         </a>
@@ -83,7 +83,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-gray-800/30 bg-[#0b0f19]/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-gray-200 dark:border-gray-800/30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl md:hidden">
           <div className="space-y-1 px-6 py-4">
             {navLinks.map((link) => (
               <a

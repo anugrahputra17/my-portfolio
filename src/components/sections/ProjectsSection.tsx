@@ -1,27 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const projectKeys = ["qa", "api"];
 
 export function ProjectsSection() {
   const t = useTranslations();
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("active");
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const els = ref.current?.querySelectorAll(".reveal");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const ref = useScrollReveal<HTMLElement>();
 
   return (
     <section id="projects" ref={ref} className="bg-[#0f131d] py-24">
@@ -30,7 +16,7 @@ export function ProjectsSection() {
           <span className="mb-4 block font-mono text-xs tracking-widest text-emerald-400 uppercase">
             {t("projects.label")}
           </span>
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             {t("projects.title")}
           </h2>
         </div>
@@ -56,24 +42,24 @@ export function ProjectsSection() {
                   </span>
                 </div>
 
-                <h3 className="mb-6 text-2xl font-semibold text-white">
+                <h3 className="mb-6 text-2xl font-semibold text-gray-900 dark:text-white">
                   {p.title}
                 </h3>
 
                 <div className="space-y-4">
                   <div>
-                    <p className="mb-1 text-sm font-bold uppercase tracking-wider text-white">
+                    <p className="mb-1 text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
                       The Challenge
                     </p>
-                    <p className="text-base leading-relaxed text-gray-400">
+                    <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
                       {p.challenge}
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 text-sm font-bold uppercase tracking-wider text-white">
+                    <p className="mb-1 text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
                       The Solution
                     </p>
-                    <p className="text-base leading-relaxed text-gray-400">
+                    <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
                       {p.solution}
                     </p>
                   </div>
@@ -81,7 +67,7 @@ export function ProjectsSection() {
                     <p className="mb-1 text-sm font-bold uppercase tracking-wider text-emerald-400">
                       Key Result
                     </p>
-                    <p className="text-base font-bold text-white">
+                    <p className="text-base font-bold text-gray-900 dark:text-white">
                       {p.result}
                     </p>
                   </div>

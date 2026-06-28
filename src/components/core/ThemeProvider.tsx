@@ -16,17 +16,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const stored = localStorage.getItem("theme") as Theme | null;
     const isDark = document.documentElement.classList.contains("dark");
 
     if (stored === "light") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme("light");
       if (isDark) document.documentElement.classList.remove("dark");
     } else if (stored === "dark") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme("dark");
       if (!isDark) document.documentElement.classList.add("dark");
     }
+    
+    setMounted(true);
   }, []);
 
   const toggleTheme = () => {

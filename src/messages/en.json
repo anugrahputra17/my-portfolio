@@ -11,7 +11,7 @@
     "greeting": "Hi, I'm",
     "name": "Muhammad Anugrah Putra",
     "badge": "Currently: Optimizing QA Workflows",
-    "tagline": "IT Officer &amp; QA Automation Specialist bridging the gap between Tech, Quality, and Business. I engineer robust automated systems and maintain high-performance digital environments.",
+    "tagline": "IT Officer & QA Automation Specialist bridging the gap between Tech, Quality, and Business. I engineer robust automated systems and maintain high-performance digital environments.",
     "cta": "View My Work",
     "learnMore": "Download CV"
   },
@@ -35,17 +35,17 @@
       "pm": {
         "title": "Project Management & Analysis",
         "desc": "Optimizing workflows and ensuring requirements align with technical architecture.",
-        "tags": ["JIRA", "TRELLO", "SYSTEM ANALYST"]
+        "tags": ["Jira", "Trello", "System Analyst", "Notion", "Managing Time", "Leadership", "Communication"]
       },
       "qa": {
         "title": "Automation & QA",
         "desc": "Building resilient testing suites for web, mobile, and APIs to ensure zero-defect deployments.",
-        "tags": ["KATALON", "CYPRESS", "POSTMAN", "JMETER"]
+        "tags": ["Katalon", "Cypress", "Postman", "JMeter", "Appium", "Software Testing", "Stress Testing", "CI/CD", "Problem Solving"]
       },
       "dev": {
         "title": "Development & Databases",
         "desc": "Developing robust backend solutions and maintaining high-integrity database systems.",
-        "tags": ["JAVASCRIPT", "NODE.JS", "SQL SERVER", "POSTGRESQL"]
+        "tags": ["JavaScript", "SQL Server", "PostgreSQL", "Git", "GitHub", "Networking", "Analytical Thinking"]
       }
     }
   },
@@ -76,31 +76,34 @@
     "title": "Career Experience",
     "items": {
       "it-officer": {
-        "date": "2023 - Present",
+        "date": "Aug 2023 - Present",
         "role": "IT Officer",
         "company": "PT. Elwilis Mitra Sejahtera",
         "points": [
-          "Automated 80% of regression testing cycles using Katalon.",
-          "Improved Jira delivery throughput by 25% through optimized workflow.",
-          "Maintained 99.9% uptime for core internal infrastructure."
-        ]
-      },
-      "contractor": {
-        "date": "2022 - 2023",
-        "role": "Independent Contractor",
-        "company": "Keuangannews.id",
-        "points": [
-          "Developed responsive frontend components for financial news portal.",
-          "Integrated real-time market data APIs using Node.js."
+          "Responsible for managing, coordinating with related parties and ensuring the project runs according to schedule using Jira.",
+          "Conducting needs analysis and creating technical documents (analysis requirement definition, technical specification and change request form) for each project.",
+          "Making plans, determining deadlines, assigning responsibilities, controlling and monitoring the progress of the project.",
+          "Conducting manual testing and automation (Cypress, Katalon and JMeter), Create Test Case and Test Scenario. Perform application performance and stress testing, as well as UAT."
         ]
       },
       "dicoding": {
-        "date": "2021 - 2022",
-        "role": "Learning Path Program",
-        "company": "Dicoding Academy",
+        "date": "Aug 2022 - Dec 2022",
+        "role": "Front End Web and Back End",
+        "company": "Dicoding Indonesia",
         "points": [
-          "Completed Android Development & Cloud Computing paths.",
-          "Graduated with top marks on Capstone Project."
+          "Learned Git and GitHub to store/manage code collections and collaborate with other developers.",
+          "Created a front-end web application with standard ES6 code, implemented web components, and displayed dynamic data using AJAX.",
+          "Created a simple back-end application in the form of a RESTful API using Node.js (Express.js) with JWT authentication."
+        ]
+      },
+      "contractor": {
+        "date": "Nov 2021 - Jan 2022",
+        "role": "Wordpress Developer",
+        "company": "Keuangannews.id",
+        "points": [
+          "Maintained website and VPS infrastructure.",
+          "Monitored website traffic.",
+          "Reviewed Google Analytics for website improvement."
         ]
       }
     }
@@ -109,21 +112,23 @@
     "label": "05. CREDENTIALS",
     "title": "Verified Certifications",
     "items": [
-      { "title": "Katalon Professional", "issuer": "Issued Jan 2025" },
-      { "title": "QA Automation (SQA)", "issuer": "Issued Oct 2024" },
-      { "title": "Katalon Practitioner", "issuer": "Issued Jul 2024" },
-      { "title": "JavaScript Algorithm", "issuer": "Issued 2023" },
-      { "title": "SQL for Data Science", "issuer": "Issued 2023" },
-      { "title": "System Analyst Pro", "issuer": "Issued 2022" }
+      { "title": "Katalon Professional Certification", "issuer": "Issued 2025" },
+      { "title": "Katalon Practitioner Certification", "issuer": "Issued 2025" },
+      { "title": "AI-skilled Practitioner Certification", "issuer": "Issued 2025" },
+      { "title": "Software Quality Assurance", "issuer": "Issued 2024" },
+      { "title": "SQL SERVER PROJECT", "issuer": "Issued 2023" },
+      { "title": "Belajar Membuat Aplikasi Back-End untuk Pemula", "issuer": "Issued 2022" },
+      { "title": "Belajar Membuat Front-End Web untuk Pemula", "issuer": "Issued 2022" },
+      { "title": "Belajar Dasar Git dengan Github", "issuer": "Issued 2022" }
     ]
   },
   "cta": {
     "title": "Ready to optimize your software quality?",
-    "subtitle": "Currently open to senior-level QA roles and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
+    "subtitle": "Currently open to QA roles and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
     "button": "Say Hello"
   },
   "footer": {
-    "copyright": "© 2024 Muhammad Anugrah Putra. Built for precision.",
+    "copyright": "© 2026 Muhammad Anugrah Putra. Built for precision.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "backToTop": "Back to top"

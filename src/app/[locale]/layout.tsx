@@ -1,8 +1,8 @@
 import { getLocale, getMessages } from "next-intl/server";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { Providers } from "@/components/Providers";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { Providers } from "@/components/core/Providers";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { ReactNode } from "react";
 import "../globals.css";
 
@@ -30,7 +30,7 @@ export default async function LocaleLayout({ children }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} custom-scrollbar overflow-x-hidden font-display antialiased`}
+        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} custom-scrollbar overflow-x-hidden font-display antialiased bg-white text-gray-900 dark:bg-[#0b0f19] dark:text-[#dfe2f1]`}
       >
         <script
           dangerouslySetInnerHTML={{
