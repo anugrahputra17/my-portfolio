@@ -52,7 +52,9 @@ export function HeroSection() {
             </a>
             <a
               href="/cv.pdf"
-              download
+              download="CV_Muhammad_Anugrah_Putra.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-xl border border-gray-600 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-colors hover:border-emerald-500 active:scale-95"
             >
               {t("hero.learnMore")}
