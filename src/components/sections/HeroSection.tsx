@@ -53,8 +53,6 @@ export function HeroSection() {
             <a
               href="/cv.pdf"
               download="CV_Muhammad_Anugrah_Putra.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
               className="rounded-xl border border-gray-600 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-colors hover:border-emerald-500 active:scale-95"
             >
               {t("hero.learnMore")}
@@ -80,7 +78,7 @@ export function HeroSection() {
             <span className="material-symbols-outlined">link</span>
           </a>
           <a
-            href="mailto:contact@anugrahputra.com"
+            href={`mailto:${t("contactInfo.email")}`}
             className="glass-card flex h-12 w-12 items-center justify-center rounded-full transition-all hover:text-emerald-400 active:scale-90"
           >
             <span className="material-symbols-outlined">mail</span>

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const expKeys = ["it-officer", "contractor", "dicoding"];
+const expKeys = ["bri", "it-officer", "dicoding", "contractor"];
 
 export function ExperienceSection() {
   const t = useTranslations();

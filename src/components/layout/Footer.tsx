@@ -23,7 +23,7 @@ export function Footer() {
         </div>
         <div className="flex items-center gap-6">
           <a
-            href="https://www.linkedin.com/in/maputra/"
+            href="https://www.linkedin.com/in/muhammad-anugrah-putra-739a6515a/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-white"
@@ -31,7 +31,7 @@ export function Footer() {
             {t("footer.linkedin")}
           </a>
           <a
-            href="https://github.com/maputra"
+            href="https://github.com/anugrahputra17"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-white"

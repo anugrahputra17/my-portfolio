@@ -2,6 +2,7 @@
   "nav": {
     "about": "Tentang",
     "expertise": "Keahlian",
+    "projects": "Proyek",
     "experience": "Pengalaman",
     "certifications": "Sertifikasi",
     "contact": "Hubungi Saya"
@@ -10,8 +11,8 @@
     "status": "Tersedia untuk Tantangan Baru",
     "greeting": "Halo, Saya",
     "name": "Muhammad Anugrah Putra",
-    "badge": "Saat ini: Mengoptimasi Alur Kerja QA",
-    "tagline": "IT Officer & QA Automation Specialist yang menjembatani Teknologi, Kualitas, dan Bisnis. Saya membangun sistem otomatisasi yang andal dan memelihara lingkungan digital berkinerja tinggi.",
+    "badge": "Saat ini: Software QA di Bank BRI",
+    "tagline": "Software Quality Assurance di Bank BRI dengan latar belakang manajemen proyek IT dan otomatisasi pengujian. Saya menjembatani Teknologi, Kualitas, dan Bisnis untuk menghadirkan perangkat lunak yang andal dan siap rilis.",
     "cta": "Lihat Portofolio",
     "learnMore": "Unduh CV"
   },
@@ -19,13 +20,13 @@
     "label": "01. LATAR BELAKANG",
     "title": "Bersemangat terhadap Presisi dan Integritas Kode.",
     "bio1": "Saya adalah lulusan Sistem Informasi dari <b>Universitas Gunadarma</b>, di mana saya meraih <b>IPK 3.71</b>. Latar belakang akademis saya memberikan fondasi yang kuat baik dalam pengembangan teknis maupun analisis bisnis.",
-    "bio2": "Saat ini, saya berspesialisasi dalam Quality Assurance dan IT Operations, memastikan bahwa perangkat lunak tidak hanya berfungsi—tetapi unggul. Pendekatan saya menggabungkan pengujian otomatis yang ketat dengan pola pikir strategis yang berfokus pada penyampaian nilai bisnis melalui teknologi.",
+    "bio2": "Saat ini saya bekerja sebagai Software Quality Assurance di Bank Rakyat Indonesia, memastikan sistem perbankan dirilis dengan penuh keyakinan. Pendekatan saya menggabungkan pengujian terstruktur berbasis risiko dengan pola pikir strategis yang berfokus pada nilai bisnis melalui teknologi.",
     "stats": {
-      "years": "2+",
+      "years": "3+",
       "yearsLabel": "Tahun Pengalaman",
       "projects": "10+",
       "projectsLabel": "Proyek Diselesaikan",
-      "certLabel": "QA Specialist Tersertifikasi"
+      "certLabel": "8 Sertifikasi Terverifikasi"
     }
   },
   "expertise": {
@@ -35,39 +36,56 @@
       "pm": {
         "title": "Manajemen Proyek & Analisis",
         "desc": "Mengoptimalkan alur kerja dan memastikan persyaratan selaras dengan arsitektur teknis.",
-        "tags": ["Jira", "Trello", "System Analyst", "Notion", "Managing Time", "Leadership", "Communication"]
+        "tags": ["Jira", "Confluence", "Trello", "Notion", "System Analyst", "Analisis Kebutuhan", "Kepemimpinan"]
       },
       "qa": {
         "title": "Otomatisasi & QA",
-        "desc": "Membangun rangkaian pengujian yang tangguh untuk web, seluler, dan API demi memastikan rilis tanpa cacat.",
-        "tags": ["Katalon", "Cypress", "Postman", "JMeter", "Appium", "Software Testing", "Stress Testing", "CI/CD", "Problem Solving"]
+        "desc": "Membangun rangkaian pengujian yang tangguh untuk web, seluler, dan API pada pengujian fungsional, integrasi, regresi, dan end-to-end.",
+        "tags": ["Katalon", "Cypress", "Appium", "Postman", "JMeter", "API Testing", "Validasi SQL", "Analisis Log", "SIT/UAT", "CI/CD"]
       },
       "dev": {
         "title": "Pengembangan & Basis Data",
         "desc": "Mengembangkan solusi backend yang andal dan memelihara sistem basis data berintegritas tinggi.",
-        "tags": ["JavaScript", "SQL Server", "PostgreSQL", "Git", "GitHub", "Networking", "Analytical Thinking"]
+        "tags": ["JavaScript", "SQL Server", "PostgreSQL", "Oracle", "Git", "GitHub", "Networking", "Analytical Thinking"]
       }
     }
   },
   "projects": {
     "label": "03. KARYA PILIHAN",
     "title": "Studi Kasus Unggulan",
+    "readMore": "Baca studi kasus",
     "items": {
-      "qa": {
-        "icon": "rule_folder",
-        "badge": "Automated Testing",
-        "title": "Kerangka Kerja QA Otomatis",
-        "challenge": "Pengujian regresi manual sangat tidak efisien, memakan waktu 3 hari penuh per siklus dan menunda rilis produksi.",
-        "solution": "Merancang dan mengimplementasikan kerangka kerja Katalon kustom dengan integrasi CI/CD dan pola pengujian berbasis data.",
-        "result": "Mengurangi waktu pengujian sebesar 80% dan kebocoran bug ke produksi sebesar 40%."
+      "bri-qa": {
+        "icon": "verified_user",
+        "badge": "Software QA",
+        "title": "Quality Assurance Sistem Perbankan",
+        "summary": "Pengujian fungsional, integrasi, regresi, dan end-to-end untuk sistem perbankan, didukung API testing, validasi SQL, dan analisis log.",
+        "result": "Fitur tervalidasi dan siap rilis melalui SIT dan UAT.",
+        "slug": "qa-banking-bri"
       },
-      "api": {
-        "icon": "api",
-        "badge": "Middleware Dev",
-        "title": "Integrasi API Keuangan",
-        "challenge": "Umpan data pasar real-time yang kritis tidak stabil, menyebabkan sering terjadinya pemadaman pada portal berita.",
-        "solution": "Mengembangkan lapisan middleware Node.js dengan circuit breaker, caching yang andal, dan penanganan kesalahan yang cerdas.",
-        "result": "Mencapai uptime 99,9% dan peningkatan 2x lipat pada waktu respons data."
+      "ceisa": {
+        "icon": "account_balance",
+        "badge": "Integrasi Kepabeanan",
+        "title": "Integrasi CEISA 4.0",
+        "summary": "Mengoordinasikan kebutuhan, dokumentasi teknis, dan UAT untuk integrasi sistem perusahaan dengan platform kepabeanan nasional.",
+        "result": "Alur bisnis tervalidasi end-to-end sebelum delivery.",
+        "slug": "integrasi-ceisa-4.0"
+      },
+      "automation": {
+        "icon": "smart_toy",
+        "badge": "Otomatisasi Pengujian",
+        "title": "Otomatisasi Cypress, Katalon & JMeter",
+        "summary": "Membangun dan menjalankan rangkaian pengujian manual serta otomatis, termasuk performance dan stress testing, sebelum setiap delivery proyek.",
+        "result": "Siklus regresi lebih cepat dan keyakinan rilis meningkat.",
+        "slug": "otomatisasi-pengujian-elwilis"
+      },
+      "ekspor": {
+        "icon": "description",
+        "badge": "Digitalisasi",
+        "title": "Digitalisasi Dokumen Ekspor",
+        "summary": "Mendukung digitalisasi alur dokumen ekspor, mulai dari analisis kebutuhan dan dokumentasi teknis hingga pengujian.",
+        "result": "Kebutuhan lebih jelas dan alur dokumen tervalidasi.",
+        "slug": "digitalisasi-dokumen-ekspor"
       }
     }
   },
@@ -75,15 +93,28 @@
     "label": "04. PERJALANAN KARIER",
     "title": "Pengalaman Kerja",
     "items": {
-      "it-officer": {
-        "date": "Agu 2023 - Sekarang",
-        "role": "IT Officer",
-        "company": "PT. Elwilis Mitra Sejahtera",
+      "bri": {
+        "date": "Agu 2026 - Sekarang",
+        "role": "Software Quality Assurance",
+        "company": "PT. Bank Rakyat Indonesia",
         "points": [
-          "Bertanggung jawab mengelola, berkoordinasi dengan pihak terkait, dan memastikan proyek berjalan sesuai jadwal menggunakan Jira.",
-          "Melakukan analisis kebutuhan dan membuat dokumen teknis (BRD, spesifikasi teknis, dan formulir change request) untuk setiap proyek.",
-          "Membuat rencana, menentukan tenggat waktu, menetapkan tanggung jawab, serta mengontrol dan memantau kemajuan proyek.",
-          "Melakukan pengujian manual dan otomatis (Cypress, Katalon, dan JMeter), Membuat Test Case dan Test Scenario. Melakukan stress testing performa aplikasi, serta UAT."
+          "Melakukan pengujian fungsional, integrasi, regresi, dan end-to-end untuk memastikan fitur perbankan memenuhi kebutuhan bisnis dan acceptance criteria.",
+          "Merancang dan menjalankan test scenario, test case, dan test data berdasarkan requirement dan proses bisnis.",
+          "Melakukan API testing serta validasi database menggunakan SQL untuk memverifikasi logika bisnis, hasil transaksi, dan konsistensi data.",
+          "Melakukan analisis log untuk menelusuri masalah serta memvalidasi proses backend dan alur transaksi.",
+          "Mencatat defect di Jira, memelihara dokumentasi pengujian di Confluence, serta mendukung SIT, UAT, dan release validation.",
+          "Berkolaborasi dengan developer, business analyst, dan project team dalam root-cause analysis serta peningkatan kualitas berbasis risiko."
+        ]
+      },
+      "it-officer": {
+        "date": "Agu 2023 - Agu 2026",
+        "role": "IT Officer",
+        "company": "PT. Elwilis Mitra Sejahtera · Konsultan IT Kepabeanan",
+        "points": [
+          "Mengelola dan mengoordinasikan proyek dengan pihak terkait serta memastikan proyek berjalan sesuai jadwal menggunakan Jira (Confluence, Software and Service Management).",
+          "Melakukan analisis kebutuhan dan membuat dokumen teknis (analysis requirement definition, technical specification, dan change request form) untuk setiap proyek.",
+          "Menyusun rencana, menentukan tenggat waktu, menetapkan tanggung jawab, serta memantau kemajuan proyek dari awal hingga delivery.",
+          "Melakukan pengujian manual dan otomatis (Cypress, Katalon, JMeter), membuat test case dan test scenario, menjalankan performance dan stress testing, serta mendukung UAT sebelum delivery."
         ]
       },
       "dicoding": {
@@ -124,18 +155,24 @@
   },
   "cta": {
     "title": "Siap untuk mengoptimalkan kualitas perangkat lunak Anda?",
-    "subtitle": "Saat ini terbuka untuk peran QA dan peluang konsultasi IT. Mari diskusikan bagaimana saya dapat membawa presisi pada infrastruktur teknis Anda.",
+    "subtitle": "Saat ini bekerja sebagai Software QA di Bank BRI dan terbuka untuk peluang QA, otomatisasi pengujian, serta konsultasi IT. Mari diskusikan bagaimana saya dapat membawa presisi pada infrastruktur teknis Anda.",
     "button": "Kirim Pesan"
   },
+  "contactInfo": {
+    "email": "muhammadanugrahp@gmail.com",
+    "phone": "+62 819-0500-1672",
+    "phoneHref": "tel:+6281905001672",
+    "location": "Pondok Gede, Bekasi, Jawa Barat"
+  },
   "footer": {
-    "copyright": "© 2026 Muhammad Anugrah Putra. Built for precision.",
+    "copyright": "© 2026 Muhammad Anugrah Putra Solehudin. Built for precision.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "backToTop": "Kembali ke atas"
   },
   "home": {
-    "name": "Muhammad Anugrah Putra",
-    "role": "IT Officer & QA Automation Specialist",
-    "tagline": "Menjembatani Teknologi, Kualitas, dan Bisnis."
+    "name": "Muhammad Anugrah Putra Solehudin",
+    "role": "Software Quality Assurance",
+    "tagline": "Software Quality Assurance · Manajemen Proyek IT · Otomatisasi Pengujian"
   }
 }

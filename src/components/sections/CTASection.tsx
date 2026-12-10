@@ -19,12 +19,33 @@ export function CTASection() {
               {t("cta.subtitle")}
             </p>
             <a
-              href="mailto:contact@anugrahputra.com"
+              href={`mailto:${t("contactInfo.email")}`}
               className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-transform hover:scale-105 active:scale-95"
             >
               {t("cta.button")}
               <span className="material-symbols-outlined">send</span>
             </a>
+
+            <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-xs text-gray-500">
+              <a
+                href={`mailto:${t("contactInfo.email")}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
+              >
+                <span className="material-symbols-outlined text-base">mail</span>
+                {t("contactInfo.email")}
+              </a>
+              <a
+                href={t("contactInfo.phoneHref")}
+                className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
+              >
+                <span className="material-symbols-outlined text-base">call</span>
+                {t("contactInfo.phone")}
+              </a>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base">location_on</span>
+                {t("contactInfo.location")}
+              </span>
+            </div>
           </div>
         </div>
       </div>

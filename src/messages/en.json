@@ -2,6 +2,7 @@
   "nav": {
     "about": "About",
     "expertise": "Expertise",
+    "projects": "Projects",
     "experience": "Experience",
     "certifications": "Certifications",
     "contact": "Let's Connect"
@@ -10,8 +11,8 @@
     "status": "Available for New Challenges",
     "greeting": "Hi, I'm",
     "name": "Muhammad Anugrah Putra",
-    "badge": "Currently: Optimizing QA Workflows",
-    "tagline": "IT Officer & QA Automation Specialist bridging the gap between Tech, Quality, and Business. I engineer robust automated systems and maintain high-performance digital environments.",
+    "badge": "Currently: Software QA at Bank BRI",
+    "tagline": "Software Quality Assurance professional at Bank BRI with a background in IT project management and test automation. I bridge the gap between Tech, Quality, and Business to deliver reliable, release-ready software.",
     "cta": "View My Work",
     "learnMore": "Download CV"
   },
@@ -19,13 +20,13 @@
     "label": "01. BACKGROUND",
     "title": "Passionate about Precision and Code Integrity.",
     "bio1": "I am an Information Systems graduate from <b>Gunadarma University</b>, where I achieved a <b>GPA of 3.71</b>. My academic background provided a solid foundation in both technical development and business analysis.",
-    "bio2": "Today, I specialize in Quality Assurance and IT Operations, ensuring that software doesn't just work—it excels. My approach combines rigorous automated testing with a strategic mindset focused on delivering business value through technology.",
+    "bio2": "Today, I work as a Software Quality Assurance at Bank Rakyat Indonesia, ensuring banking systems are released with confidence. My approach combines structured, risk-based testing with a strategic mindset focused on delivering business value through technology.",
     "stats": {
-      "years": "2+",
+      "years": "3+",
       "yearsLabel": "Years Experience",
       "projects": "10+",
       "projectsLabel": "Projects Delivered",
-      "certLabel": "Certified QA Specialist"
+      "certLabel": "8 Verified Certifications"
     }
   },
   "expertise": {
@@ -35,39 +36,56 @@
       "pm": {
         "title": "Project Management & Analysis",
         "desc": "Optimizing workflows and ensuring requirements align with technical architecture.",
-        "tags": ["Jira", "Trello", "System Analyst", "Notion", "Managing Time", "Leadership", "Communication"]
+        "tags": ["Jira", "Confluence", "Trello", "Notion", "System Analyst", "Requirement Analysis", "Leadership"]
       },
       "qa": {
         "title": "Automation & QA",
-        "desc": "Building resilient testing suites for web, mobile, and APIs to ensure zero-defect deployments.",
-        "tags": ["Katalon", "Cypress", "Postman", "JMeter", "Appium", "Software Testing", "Stress Testing", "CI/CD", "Problem Solving"]
+        "desc": "Building resilient testing suites for web, mobile, and APIs across functional, integration, regression, and end-to-end testing.",
+        "tags": ["Katalon", "Cypress", "Appium", "Postman", "JMeter", "API Testing", "SQL Validation", "Log Analysis", "SIT/UAT", "CI/CD"]
       },
       "dev": {
         "title": "Development & Databases",
         "desc": "Developing robust backend solutions and maintaining high-integrity database systems.",
-        "tags": ["JavaScript", "SQL Server", "PostgreSQL", "Git", "GitHub", "Networking", "Analytical Thinking"]
+        "tags": ["JavaScript", "SQL Server", "PostgreSQL", "Oracle", "Git", "GitHub", "Networking", "Analytical Thinking"]
       }
     }
   },
   "projects": {
     "label": "03. SELECTED WORK",
     "title": "Featured Case Studies",
+    "readMore": "Read case study",
     "items": {
-      "qa": {
-        "icon": "rule_folder",
-        "badge": "Automated Testing",
-        "title": "QA Automation Framework",
-        "challenge": "Manual regression testing was highly inefficient, requiring 3 full days per cycle and delaying production releases.",
-        "solution": "Designed and implemented a custom Katalon framework with CI/CD integration and data-driven testing patterns.",
-        "result": "Reduced testing time by 80% and bug leakage to production by 40%."
+      "bri-qa": {
+        "icon": "verified_user",
+        "badge": "Software QA",
+        "title": "Banking System Quality Assurance",
+        "summary": "Functional, integration, regression, and end-to-end testing for banking systems, backed by API testing, SQL validation, and log analysis.",
+        "result": "Release-ready features validated through SIT and UAT.",
+        "slug": "qa-banking-bri"
       },
-      "api": {
-        "icon": "api",
-        "badge": "Middleware Dev",
-        "title": "Financial API Integration",
-        "challenge": "Critical real-time market data feeds were unstable, causing frequent outages on the news portal.",
-        "solution": "Developed a Node.js middleware layer with circuit breakers, robust caching, and intelligent error handling.",
-        "result": "Achieved 99.9% uptime and a 2x improvement in data response time."
+      "ceisa": {
+        "icon": "account_balance",
+        "badge": "Customs Integration",
+        "title": "CEISA 4.0 Customs Integration",
+        "summary": "Coordinated requirements, technical documentation, and UAT for integrating company systems with Indonesia's national customs platform.",
+        "result": "Business flows validated end-to-end before delivery.",
+        "slug": "integrasi-ceisa-4.0"
+      },
+      "automation": {
+        "icon": "smart_toy",
+        "badge": "Test Automation",
+        "title": "Cypress, Katalon & JMeter Automation",
+        "summary": "Built and executed manual and automated test suites, including performance and stress testing, before each project delivery.",
+        "result": "Faster regression cycles and higher release confidence.",
+        "slug": "otomatisasi-pengujian-elwilis"
+      },
+      "ekspor": {
+        "icon": "description",
+        "badge": "Digitalization",
+        "title": "Export Document Digitalization",
+        "summary": "Supported the digitalization of export document workflows, from requirement analysis and technical documentation to testing.",
+        "result": "Clearer requirements and tested document flows.",
+        "slug": "digitalisasi-dokumen-ekspor"
       }
     }
   },
@@ -75,15 +93,28 @@
     "label": "04. PROFESSIONAL JOURNEY",
     "title": "Career Experience",
     "items": {
-      "it-officer": {
-        "date": "Aug 2023 - Present",
-        "role": "IT Officer",
-        "company": "PT. Elwilis Mitra Sejahtera",
+      "bri": {
+        "date": "Aug 2026 - Present",
+        "role": "Software Quality Assurance",
+        "company": "PT. Bank Rakyat Indonesia",
         "points": [
-          "Responsible for managing, coordinating with related parties and ensuring the project runs according to schedule using Jira.",
-          "Conducting needs analysis and creating technical documents (analysis requirement definition, technical specification and change request form) for each project.",
-          "Making plans, determining deadlines, assigning responsibilities, controlling and monitoring the progress of the project.",
-          "Conducting manual testing and automation (Cypress, Katalon and JMeter), Create Test Case and Test Scenario. Perform application performance and stress testing, as well as UAT."
+          "Perform functional, integration, regression, and end-to-end testing to ensure banking features meet business requirements and acceptance criteria.",
+          "Design and execute test scenarios, test cases, and test data based on requirements and business processes.",
+          "Conduct API testing and SQL database validation to verify business logic, transaction results, and data consistency.",
+          "Perform log analysis to troubleshoot issues and validate backend processes and transaction flows.",
+          "Track defects in Jira, maintain testing documentation in Confluence, and support SIT, UAT, and release validation.",
+          "Collaborate with developers, business analysts, and project teams on root-cause analysis and risk-based quality improvement."
+        ]
+      },
+      "it-officer": {
+        "date": "Aug 2023 - Aug 2026",
+        "role": "IT Officer",
+        "company": "PT. Elwilis Mitra Sejahtera · Customs IT Consulting",
+        "points": [
+          "Managed and coordinated projects with related parties, ensuring delivery on schedule using Jira (Confluence, Software and Service Management).",
+          "Conducted needs analysis and produced technical documents (analysis requirement definition, technical specification, and change request form) for each project.",
+          "Planned timelines, assigned responsibilities, and monitored project progress from kickoff to delivery.",
+          "Performed manual and automated testing (Cypress, Katalon, JMeter), created test cases and scenarios, ran performance and stress testing, and supported UAT before delivery."
         ]
       },
       "dicoding": {
@@ -124,18 +155,24 @@
   },
   "cta": {
     "title": "Ready to optimize your software quality?",
-    "subtitle": "Currently open to QA roles and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
+    "subtitle": "Currently working as Software QA at Bank BRI and open to QA, test automation, and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
     "button": "Say Hello"
   },
+  "contactInfo": {
+    "email": "muhammadanugrahp@gmail.com",
+    "phone": "+62 819-0500-1672",
+    "phoneHref": "tel:+6281905001672",
+    "location": "Pondok Gede, Bekasi, Indonesia"
+  },
   "footer": {
-    "copyright": "© 2026 Muhammad Anugrah Putra. Built for precision.",
+    "copyright": "© 2026 Muhammad Anugrah Putra Solehudin. Built for precision.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "backToTop": "Back to top"
   },
   "home": {
-    "name": "Muhammad Anugrah Putra",
-    "role": "IT Officer & QA Automation Specialist",
-    "tagline": "Bridging the gap between Tech, Quality, and Business."
+    "name": "Muhammad Anugrah Putra Solehudin",
+    "role": "Software Quality Assurance",
+    "tagline": "Software Quality Assurance · IT Project Management · Test Automation"
   }
 }

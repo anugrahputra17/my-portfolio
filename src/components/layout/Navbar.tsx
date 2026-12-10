@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ThemeToggle } from "@/components/core/ThemeToggle";
 import { LanguageSwitcher } from "@/components/core/LanguageSwitcher";
 
-const navLinks = ["about", "expertise", "experience", "certifications"];
+const navLinks = ["about", "expertise", "projects", "experience", "certifications"];
 
 export function Navbar() {
   const t = useTranslations();
@@ -42,7 +42,7 @@ export function Navbar() {
           M.A.P
         </a>
 
-        <nav className="hidden items-center gap-12 md:flex">
+        <nav className="hidden items-center gap-10 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link}
@@ -55,7 +55,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher />
           <ThemeToggle />
           <a
@@ -67,7 +67,7 @@ export function Navbar() {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher />
           <ThemeToggle />
           <button
@@ -83,7 +83,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-gray-200 dark:border-gray-800/30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-gray-200 dark:border-gray-800/30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl lg:hidden">
           <div className="space-y-1 px-6 py-4">
             {navLinks.map((link) => (
               <a

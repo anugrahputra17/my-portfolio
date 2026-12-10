@@ -1,10 +1,10 @@
 # Portfolio Context — Muhammad Anugrah Putra
 
 ## Project Identity
-- **Owner:** Muhammad Anugrah Putra
+- **Owner:** Muhammad Anugrah Putra Solehudin
 - **Stack:** Next.js 16.2.9 (Turbopack) + TypeScript + Tailwind CSS v4
-- **Path:** `C:\Users\Putra\Projects\portfolio`
-- **Purpose:** Personal portfolio showcasing IT Project Management, Software QA, and Web Development expertise
+- **Path:** `C:\DataPutra\repos\portfolio`
+- **Purpose:** Personal portfolio showcasing Software Quality Assurance, IT Project Management, and Web Development expertise
 
 ---
 
@@ -20,14 +20,12 @@
 | `lucide-react` | ^1.18.0 | Icons (ThemeToggle, LanguageSwitcher) |
 | `material-symbols` | ^0.45.1 | Google Material Symbols icons (used in sections) |
 | `tailwindcss` | ^4 | Utility CSS |
-| `@playwright/test` | ^1.60.0 | E2E testing |
 | `typescript` | ^5 | Type checking |
 
 ## Scripts
 - `npm run dev` — Start dev server (Turbopack)
 - `npm run build` — Production build
 - `npm run lint` — ESLint
-- `npm run test` — Playwright E2E tests
 
 ---
 
@@ -56,12 +54,12 @@ portfolio/
 │   │   ├── AboutSection.tsx
 │   │   ├── ExpertiseSection.tsx     # Bento grid of skills
 │   │   ├── ProjectsSection.tsx      # Featured case studies
-│   │   ├── ExperienceSection.tsx    # Timeline (3 entries)
-│   │   ├── CertificationsSection.tsx# 6 cert badges
+│   │   ├── ExperienceSection.tsx    # Timeline (4 entries)
+│   │   ├── CertificationsSection.tsx# 8 cert badges
 │   │   └── CTASection.tsx           # CTA with email link
 │   ├── content/
 │   │   ├── blog/                    # 2 MDX blog posts
-│   │   └── projects/                # 3 MDX project case studies
+│   │   └── projects/                # 4 MDX project case studies
 │   ├── i18n/
 │   │   ├── routing.ts               # locales: ["en","id"], prefix: as-needed
 │   │   ├── request.ts               # Server-side message loader
@@ -69,11 +67,9 @@ portfolio/
 │   ├── lib/
 │   │   └── content.ts              # MDX content loader with frontmatter parser
 │   ├── messages/
-│   │   ├── en.json                  # 136 translation keys
+│   │   ├── en.json                  # English translations
 │   │   └── id.json                  # Indonesian translations
 │   └── proxy.ts                    # next-intl middleware
-├── e2e/
-│   └── portfolio.spec.ts           # Playwright tests
 ├── public/
 │   └── cv.pdf
 ├── AGENTS.md                        # Next.js breaking changes warning
@@ -84,7 +80,6 @@ portfolio/
 ├── tsconfig.json                    # Path alias @/ -> ./src/*
 ├── postcss.config.mjs               # @tailwindcss/postcss
 ├── eslint.config.mjs                # Flat config
-├── playwright.config.ts             # Chromium, localhost:3000
 └── package.json
 ```
 
@@ -138,29 +133,38 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 - **All 7 homepage sections** built and responsive
 - **i18n** fully working (EN/ID)
 - **Dark/light mode** working
-- **3 project case studies** and **2 blog posts** as MDX
-- **E2E tests** covering all major functionality
+- **4 project case studies** and **2 blog posts** as MDX, linked from the homepage
+- **Current role reflected:** Software Quality Assurance at PT. Bank Rakyat Indonesia (Aug 2026 – Present)
 - **Middleware** configured for i18n routing
-- **CV download** available
+- **CV download** available at `/cv.pdf`
 
 ---
 
 ## Known Issues / Pending Improvements
-1. **No `not-found.tsx` or `error.tsx`** — missing slugs throw `notFound()` but no custom UI
-2. **IntersectionObserver logic duplicated** in all 7 section components — should be extracted to a shared hook
-3. **Framer Motion installed but unused** — either remove or replace CSS animations
-4. **No separate About/Contact pages** — everything is on the SPA homepage
-5. **Content loaded at runtime** (SSR) — could be SSG for better performance
-6. **Metadata/SEO** could be enhanced per-page
-7. **No loading states** for MDX detail pages
+1. **Project detail pages are Indonesian-only** — MDX content has no locale variants
+2. **Content loaded at runtime** (SSR) — could be SSG for better performance
+3. **Metadata/SEO** could be enhanced per-page (project/blog detail)
+4. **No loading states** for MDX detail pages
 
 ---
 
 ## Conversation History / Active Topics
 *(Tuliskan topik diskusi yang ingin dilanjutkan di sini)*
 
-### Previous Session: (kosong)
-Belum ada sesi sebelumnya yang tercatat.
+### Session Des 2026 — Sinkronisasi CV
+- Membaca CV terbaru di `public/cv.pdf` (2 halaman, 8 sertifikasi, pengalaman terbaru: SQA Bank BRI).
+- Memperbarui konten portfolio agar selaras dengan CV:
+  - Menambahkan pengalaman **Software Quality Assurance — PT. Bank Rakyat Indonesia (Agu 2026 – Sekarang)**.
+  - Menutup masa kerja Elwilis menjadi **Agu 2023 – Agu 2026**.
+  - Hero/badge/metadata kini menyebut peran QA di Bank BRI; statistik pengalaman `3+`.
+  - Menambahkan section Projects ke navbar, 4 kartu studi kasus kini menaut ke halaman detail MDX.
+  - Studi kasus MDX diselaraskan dengan CV (klaim SAP/Microsoft Project/Power BI dan angka yang tidak terverifikasi dihapus).
+  - Memperbaiki link CV (`/cv.pdf`), link LinkedIn/GitHub footer, email kontak, dan menambah telepon/lokasi di CTA.
+- Catatan: `hero.status` masih "Available for New Challenges"; ganti bila ingin menampilkan status "Software QA @ Bank BRI".
+
+### Session Des 2026 — Pembersihan
+- Menghapus `public/cv-test.txt`.
+- Menghapus seluruh setup Playwright: folder `e2e/`, `playwright.config.ts`, dependency `@playwright/test`, script `npm run test`, dan artefak `test-results/`. Proyek tidak lagi memakai automated E2E testing; verifikasi cukup lewat `npm run lint` dan `npm run build`.
 
 ---
 
@@ -168,4 +172,3 @@ Belum ada sesi sebelumnya yang tercatat.
 - `npm run dev` — Development
 - `npm run build` — Build
 - `npm run lint` — Lint check
-- `npm run test` — E2E tests (Playwright)
