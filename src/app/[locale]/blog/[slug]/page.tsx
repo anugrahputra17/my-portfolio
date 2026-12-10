@@ -1,20 +1,56 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getBlogPost, getBlogSlugs } from "@/lib/content";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Link } from "@/i18n/navigation";
+import { languageAlternates, localePath } from "@/lib/site";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
+
+// Unknown slugs return a real 404 instead of a streamed 200 "soft 404".
+// (Next.js also logs a harmless "NoFallbackError" for these requests.)
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const slugs = getBlogSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = getBlogPost(slug);
+
+  if (!post) {
+    return { title: "Article not found" };
+  }
+
+  const path = `/blog/${slug}`;
+
+  return {
+    title: post.meta.title,
+    description: post.meta.description,
+    keywords: post.meta.tags,
+    alternates: {
+      canonical: localePath(locale, path),
+      languages: languageAlternates(path),
+    },
+    openGraph: {
+      type: "article",
+      title: post.meta.title,
+      description: post.meta.description,
+      url: localePath(locale, path),
+      publishedTime: post.meta.date,
+      tags: post.meta.tags,
+    },
+  };
+}
+
 export default async function BlogDetailPage({ params }: Props) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const post = getBlogPost(slug);
   if (!post) notFound();
 

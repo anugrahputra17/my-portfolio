@@ -194,6 +194,11 @@
     "github": "GitHub",
     "backToTop": "Back to top"
   },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page or content you are looking for doesn't exist or has been moved.",
+    "cta": "Back to home"
+  },
   "home": {
     "name": "Muhammad Anugrah Putra Solehudin",
     "role": "Software Quality Assurance",

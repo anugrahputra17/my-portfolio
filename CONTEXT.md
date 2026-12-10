@@ -38,14 +38,20 @@ portfolio/
 │   ├── app/
 │   │   ├── globals.css              # Tailwind v4, custom theme, animations
 │   │   ├── layout.tsx               # Root layout (passthrough)
+│   │   ├── global-not-found.tsx     # 404 for unmatched URLs (self-contained HTML)
+│   │   ├── sitemap.ts               # sitemap.xml (all locales + content)
+│   │   ├── robots.ts                # robots.txt
 │   │   ├── api/contact/route.ts     # Contact form handler (Resend)
 │   │   └── [locale]/
-│   │       ├── layout.tsx           # Locale layout (fonts, Providers, Navbar, Footer)
+│   │       ├── layout.tsx           # Locale layout (fonts, metadata, Providers, Navbar, Footer)
+│   │       ├── not-found.tsx        # Localized 404 (notFound() inside locale routes)
 │   │       ├── page.tsx             # Homepage SPA (all sections assembled)
 │   │       ├── blog/page.tsx        # Blog index
-│   │       ├── blog/[slug]/page.tsx # Blog detail page (MDX)
+│   │       ├── blog/[slug]/page.tsx # Blog detail page (MDX, static)
+│   │       ├── blog/[slug]/loading.tsx
 │   │       └── projects/[slug]/
-│   │           └── page.tsx         # Project detail page (MDX)
+│   │           ├── page.tsx         # Project detail page (MDX, static)
+│   │           └── loading.tsx
 │   ├── components/
 │   │   ├── Providers.tsx            # NextIntlClientProvider + ThemeProvider
 │   │   ├── ThemeProvider.tsx        # Light/dark context + localStorage
@@ -70,7 +76,8 @@ portfolio/
 │   │   └── navigation.ts            # Link, redirect, usePathname, useRouter
 │   ├── lib/
 │   │   ├── content.ts              # MDX content loader with frontmatter parser
-│   │   └── analytics.ts            # Vercel Analytics event helper
+│   │   ├── analytics.ts            # Vercel Analytics event helper
+│   │   └── site.ts                 # siteUrl, localePath, hreflang helpers
 │   ├── messages/
 │   │   ├── en.json                  # English translations
 │   │   └── id.json                  # Indonesian translations
@@ -96,9 +103,11 @@ portfolio/
 |---|---|---|
 | `/[locale]` | `src/app/[locale]/page.tsx` | Homepage SPA, 7 sections |
 | `/[locale]/blog` | `src/app/[locale]/blog/page.tsx` | Blog index |
-| `/[locale]/blog/[slug]` | `src/app/[locale]/blog/[slug]/page.tsx` | Blog detail |
-| `/[locale]/projects/[slug]` | `src/app/[locale]/projects/[slug]/page.tsx` | Project detail |
+| `/[locale]/blog/[slug]` | `src/app/[locale]/blog/[slug]/page.tsx` | Blog detail (SSG) |
+| `/[locale]/projects/[slug]` | `src/app/[locale]/projects/[slug]/page.tsx` | Project detail (SSG) |
 | `/api/contact` | `src/app/api/contact/route.ts` | Contact form handler (Resend) |
+| `/sitemap.xml` | `src/app/sitemap.ts` | Localized sitemap (16 URLs) |
+| `/robots.txt` | `src/app/robots.ts` | Crawl rules + sitemap reference |
 
 Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#experience` `#certifications` `#contact`
 
@@ -120,15 +129,24 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 
 ## Content Management
 - **MDX files** stored in `src/content/{blog,projects}/`
-- **Runtime loading** via `src/lib/content.ts` (uses `fs.readFileSync`)
+- **Loaded at build time** via `src/lib/content.ts` (uses `fs.readFileSync`)
 - **Frontmatter format:** YAML-style between `---` markers (quotes are stripped by the parser)
 - **Rendering:** `next-mdx-remote/rsc` (`MDXRemote`) with Tailwind prose classes
+- **All content pages are SSG** (`generateStaticParams` in the locale layout + detail pages); unknown slugs are real 404s via `dynamicParams = false`
+
+## SEO
+- **Metadata** is layered: `[locale]/layout.tsx` sets `metadataBase`, title template, default OG/Twitter, robots; pages add canonical, hreflang and page-level OG.
+- **hreflang** via `src/lib/site.ts` (`languageAlternates`), canonical uses the `as-needed` prefix (`/blog`, `/id/blog`).
+- **Site origin** comes from `NEXT_PUBLIC_SITE_URL`, falling back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
+- **sitemap.xml** includes both locales + `xhtml:link` alternates for every page; **robots.txt** disallows `/api/`.
+- 404s render `[locale]/not-found.tsx` (localized) or `global-not-found.tsx` for unmatched URLs, with `noindex`.
 
 ## Environment Variables (Contact Form)
 See `.env.example`. Without `RESEND_API_KEY` the form still renders and returns a clear fallback message with the email address.
 - `RESEND_API_KEY` — API key from https://resend.com/api-keys
 - `CONTACT_TO_EMAIL` — defaults to `its.putra.workspace@gmail.com`
 - `CONTACT_FROM_EMAIL` — verified sender; `onboarding@resend.dev` only delivers to the Resend account email
+- `NEXT_PUBLIC_SITE_URL` — canonical origin for metadata/sitemap (optional; auto-detected on Vercel)
 
 ## Analytics Events
 Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `project_open`, `contact_submit`.
@@ -161,9 +179,8 @@ Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `pr
 
 ## Known Issues / Pending Improvements
 1. **Project detail pages are Indonesian-only** — MDX content has no locale variants
-2. **Content loaded at runtime** (SSR) — could be SSG for better performance
-3. **Metadata/SEO** could be enhanced per-page (project/blog detail)
-4. **No loading states** for MDX detail pages
+2. **No Open Graph image** — metadata has no `og:image` yet (social previews fall back to text)
+3. **`NoFallbackError` log noise** — Next.js 16 logs an internal error for rejected slugs even though it returns a correct 404 (known issue vercel/next.js#90537)
 
 ---
 
@@ -202,6 +219,16 @@ Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `pr
 ### Session Des 2026 — Perbaikan Build Vercel
 - Build Vercel gagal 20 error `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` (bug Turbopack + `next/font/google`), sementara build lokal aman.
 - Solusi: font Google diganti `next/font/local` dengan woff2 variable font di `src/fonts/` (`plus-jakarta-sans-latin-wght-normal.woff2`, `jetbrains-mono-latin-wght-normal.woff2`) plus lisensi OFL. Build tidak lagi bergantung pada unduhan Google Fonts.
+
+### Session Des 2026 — Fase 2 (SEO & Performa)
+- Semua route kini **SSG**: `generateStaticParams` di `[locale]/layout.tsx` (per locale) + detail blog/proyek → build menghasilkan 22 halaman statis (sebelumnya 4).
+- **Metadata per halaman**: `[locale]/layout.tsx` menetapkan `metadataBase`, title template, OG/Twitter default, robots; homepage/blog index/detail menambahkan canonical, hreflang (`en`, `id`, `x-default`), dan OG (`website`/`article` + tags).
+- Menambahkan `src/lib/site.ts` (siteUrl, localePath, absoluteUrl, languageAlternates).
+- Menambahkan `src/app/sitemap.ts` (16 URL, alternates per locale) dan `src/app/robots.ts` (disallow `/api/`).
+- Menambahkan `loading.tsx` skeleton untuk detail blog & proyek.
+- 404 diperbaiki: `[locale]/not-found.tsx` (dwibahasa via next-intl) + `global-not-found.tsx` dengan `experimental.globalNotFound` untuk URL tak dikenal; keduanya `noindex`.
+- `dynamicParams = false` pada detail blog/proyek agar slug tak dikenal mengembalikan 404 asli (bukan soft 404 200). Efek samping: log `NoFallbackError` (isu Next.js #90537, status tetap 404).
+- Env baru opsional: `NEXT_PUBLIC_SITE_URL` (fallback otomatis ke `VERCEL_PROJECT_PRODUCTION_URL`/`VERCEL_URL`).
 
 ---
 

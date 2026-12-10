@@ -1,17 +1,30 @@
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getBlogPosts } from "@/lib/content";
+import { languageAlternates, localePath } from "@/lib/site";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "blog" });
+
   return {
     title: t("title"),
     description: t("subtitle"),
+    alternates: {
+      canonical: localePath(locale, "/blog"),
+      languages: languageAlternates("/blog"),
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("subtitle"),
+      url: localePath(locale, "/blog"),
+      type: "website",
+    },
   };
 }
 
@@ -29,6 +42,7 @@ function formatDate(date: string | undefined, locale: string) {
 
 export default async function BlogIndexPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "blog" });
   const posts = getBlogPosts();
 

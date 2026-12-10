@@ -194,6 +194,11 @@
     "github": "GitHub",
     "backToTop": "Kembali ke atas"
   },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman atau konten yang Anda cari tidak ada atau sudah dipindahkan.",
+    "cta": "Kembali ke beranda"
+  },
   "home": {
     "name": "Muhammad Anugrah Putra Solehudin",
     "role": "Software Quality Assurance",

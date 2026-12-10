@@ -1,19 +1,56 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { getProject, getProjectSlugs } from "@/lib/content";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
+import { languageAlternates, localePath } from "@/lib/site";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
+
+// Unknown slugs return a real 404 instead of a streamed 200 "soft 404".
+// (Next.js also logs a harmless "NoFallbackError" for these requests.)
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const slugs = getProjectSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const project = getProject(slug);
+
+  if (!project) {
+    return { title: "Project not found" };
+  }
+
+  const path = `/projects/${slug}`;
+
+  return {
+    title: project.meta.title,
+    description: project.meta.description,
+    keywords: project.meta.tags,
+    alternates: {
+      canonical: localePath(locale, path),
+      languages: languageAlternates(path),
+    },
+    openGraph: {
+      type: "article",
+      title: project.meta.title,
+      description: project.meta.description,
+      url: localePath(locale, path),
+      publishedTime: project.meta.date,
+      tags: project.meta.tags,
+    },
+  };
+}
+
 export default async function ProjectDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const project = getProject(slug);
   if (!project) notFound();
 
