@@ -38,13 +38,11 @@ export function ExperienceSection() {
                 } group`}
               >
                 <div className="hidden w-5/12 md:block">
-                  {i % 2 === 0 ? (
-                    <div className="pr-12 text-right">
-                      <span className="font-mono text-xs text-emerald-400">
-                        {exp.date as string}
-                      </span>
-                    </div>
-                  ) : null}
+                  <div className={i % 2 === 0 ? "pr-12 text-right" : "pl-12 text-left"}>
+                    <span className="font-mono text-xs text-emerald-400">
+                      {exp.date as string}
+                    </span>
+                  </div>
                 </div>
 
                 <div
