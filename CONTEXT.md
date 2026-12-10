@@ -137,7 +137,7 @@ Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `pr
 
 ## Design System
 - **Theme:** Dark-first (`#0b0f19` bg), Emerald green (`#10b981`) accent
-- **Fonts:** Plus Jakarta Sans (display), JetBrains Mono (mono) via `next/font`
+- **Fonts:** Plus Jakarta Sans (display), JetBrains Mono (mono) via `next/font/local` — self-hosted woff2 in `src/fonts/` (OFL licensed), not `next/font/google`
 - **Components:** `.glass-card` with backdrop-blur, green hover border, conic gradient glow
 - **Animations:** CSS-only scroll-reveal (opacity + translateY via IntersectionObserver), floating hero, pulsing status dots
 - **Icons:** Material Symbols (`material-symbols-outlined`) + lucide-react
@@ -198,6 +198,10 @@ Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `pr
 - Menambahkan **event tracking** Vercel Analytics: `cv_download`, `email_click`, `project_open`, `contact_submit`.
 - Email kontak: `its.putra.workspace@gmail.com`; nomor telepon tidak ditampilkan.
 - Memperbaiki `DYNAMIC_SERVER_USAGE` pada halaman detail: `[locale]/layout.tsx` kini memanggil `setRequestLocale(locale)` lalu `getMessages({ locale })`, dan halaman detail blog memakai `params.locale` + `getTranslations({ locale })`.
+
+### Session Des 2026 — Perbaikan Build Vercel
+- Build Vercel gagal 20 error `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` (bug Turbopack + `next/font/google`), sementara build lokal aman.
+- Solusi: font Google diganti `next/font/local` dengan woff2 variable font di `src/fonts/` (`plus-jakarta-sans-latin-wght-normal.woff2`, `jetbrains-mono-latin-wght-normal.woff2`) plus lisensi OFL. Build tidak lagi bergantung pada unduhan Google Fonts.
 
 ---
 

@@ -1,5 +1,5 @@
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/core/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,15 +7,20 @@ import { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Self-hosted (OFL) instead of next/font/google: the Google loader currently
+// fails on Vercel's Turbopack build ("Can't resolve
+// '@vercel/turbopack-next/internal/font/google/font'").
+const plusJakartaSans = localFont({
+  src: "../../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
+  display: "swap",
   variable: "--font-display",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
+const jetbrainsMono = localFont({
+  src: "../../fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  display: "swap",
   variable: "--font-mono",
 });
 
