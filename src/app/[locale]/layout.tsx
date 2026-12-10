@@ -4,6 +4,7 @@ import { Providers } from "@/components/core/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children }: Props) {
           <main>{children}</main>
           <Footer />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );

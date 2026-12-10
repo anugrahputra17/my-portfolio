@@ -19,6 +19,7 @@
 | `framer-motion` | ^12.40.0 | Installed but **unused** (all animations are CSS-based) |
 | `lucide-react` | ^1.18.0 | Icons (ThemeToggle, LanguageSwitcher) |
 | `material-symbols` | ^0.45.1 | Google Material Symbols icons (used in sections) |
+| `@vercel/analytics` | ^2.0.1 | Vercel Web Analytics (`<Analytics />` in locale layout) |
 | `tailwindcss` | ^4 | Utility CSS |
 | `typescript` | ^5 | Type checking |
 
@@ -137,6 +138,7 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 - **Current role reflected:** Software Quality Assurance at PT. Bank Rakyat Indonesia (Aug 2026 – Present)
 - **Middleware** configured for i18n routing
 - **CV download** available at `/cv.pdf`
+- **Analytics** installed via `@vercel/analytics` (active after deploying to Vercel)
 
 ---
 
@@ -165,6 +167,12 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 ### Session Des 2026 — Pembersihan
 - Menghapus `public/cv-test.txt`.
 - Menghapus seluruh setup Playwright: folder `e2e/`, `playwright.config.ts`, dependency `@playwright/test`, script `npm run test`, dan artefak `test-results/`. Proyek tidak lagi memakai automated E2E testing; verifikasi cukup lewat `npm run lint` dan `npm run build`.
+
+### Session Des 2026 — Kontak & Analytics
+- Email kontak diganti menjadi `its.putra.workspace@gmail.com` (hero, CTA, dan `contactInfo`).
+- Nomor telepon dihapus dari CTA dan dari `messages/{en,id}.json`.
+- Menginstall `@vercel/analytics` dan menambahkan `<Analytics />` di `src/app/[locale]/layout.tsx`.
+- Analytics hanya mengumpulkan data setelah deploy ke Vercel; aktifkan Web Analytics di dashboard Vercel.
 
 ---
 

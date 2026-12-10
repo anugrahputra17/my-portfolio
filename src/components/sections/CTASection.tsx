@@ -34,13 +34,6 @@ export function CTASection() {
                 <span className="material-symbols-outlined text-base">mail</span>
                 {t("contactInfo.email")}
               </a>
-              <a
-                href={t("contactInfo.phoneHref")}
-                className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
-              >
-                <span className="material-symbols-outlined text-base">call</span>
-                {t("contactInfo.phone")}
-              </a>
               <span className="inline-flex items-center gap-2">
                 <span className="material-symbols-outlined text-base">location_on</span>
                 {t("contactInfo.location")}
