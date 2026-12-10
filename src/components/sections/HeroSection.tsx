@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { trackEvent } from "@/lib/analytics";
 
 export function HeroSection() {
   const t = useTranslations();
@@ -53,6 +54,7 @@ export function HeroSection() {
             <a
               href="/cv.pdf"
               download="CV_Muhammad_Anugrah_Putra.pdf"
+              onClick={() => trackEvent("cv_download")}
               className="rounded-xl border border-gray-600 px-8 py-4 text-sm font-bold text-gray-900 dark:text-white transition-colors hover:border-emerald-500 active:scale-95"
             >
               {t("hero.learnMore")}
@@ -79,6 +81,7 @@ export function HeroSection() {
           </a>
           <a
             href={`mailto:${t("contactInfo.email")}`}
+            onClick={() => trackEvent("email_click", { location: "hero" })}
             className="glass-card flex h-12 w-12 items-center justify-center rounded-full transition-all hover:text-emerald-400 active:scale-90"
           >
             <span className="material-symbols-outlined">mail</span>

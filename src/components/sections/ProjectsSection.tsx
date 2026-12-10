@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { trackEvent } from "@/lib/analytics";
 
 type Project = {
   icon: string;
@@ -35,6 +36,7 @@ export function ProjectsSection() {
             <Link
               key={key}
               href={`/projects/${p.slug}`}
+              onClick={() => trackEvent("project_open", { slug: p.slug })}
               className="reveal glass-card group flex flex-col rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="mb-6 flex items-start justify-between">

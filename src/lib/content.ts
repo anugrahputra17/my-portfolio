@@ -117,6 +117,11 @@ function parseFrontmatter(raw: string): Record<string, unknown> {
         .slice(1, -1)
         .split(",")
         .map((s) => s.trim().replace(/['"]/g, ""));
+    } else if (typeof value === "string") {
+      const quote = value[0];
+      if ((quote === '"' || quote === "'") && value.endsWith(quote)) {
+        value = value.slice(1, -1);
+      }
     }
     result[key] = value;
   }

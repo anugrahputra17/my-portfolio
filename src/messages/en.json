@@ -5,6 +5,7 @@
     "projects": "Projects",
     "experience": "Experience",
     "certifications": "Certifications",
+    "blog": "Blog",
     "contact": "Let's Connect"
   },
   "hero": {
@@ -153,10 +154,35 @@
       { "title": "Belajar Dasar Git dengan Github", "issuer": "Issued 2022" }
     ]
   },
+  "blog": {
+    "label": "06. WRITING",
+    "title": "Notes & Insights",
+    "subtitle": "Practical lessons on quality assurance, project management, and building better software.",
+    "readMore": "Read article",
+    "backToHome": "Back to home",
+    "backToBlog": "Back to blog",
+    "empty": "No articles published yet."
+  },
+  "contactForm": {
+    "title": "Send me a message",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "message": "Message",
+    "messagePlaceholder": "Tell me about the role, project, or opportunity...",
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent. Thanks for reaching out — I usually reply within 24 hours.",
+    "sendAnother": "Send another message",
+    "invalid": "Please fill in all fields with a valid email.",
+    "error": "Something went wrong. Please try again or email me directly.",
+    "notConfigured": "The contact form isn't connected yet. Please email me directly at",
+    "note": "Prefer email? Reach me directly at"
+  },
   "cta": {
     "title": "Ready to optimize your software quality?",
-    "subtitle": "Currently working as Software QA at Bank BRI and open to QA, test automation, and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure.",
-    "button": "Say Hello"
+    "subtitle": "Currently working as Software QA at Bank BRI and open to QA, test automation, and IT consultancy opportunities. Let's discuss how I can bring precision to your technical infrastructure."
   },
   "contactInfo": {
     "email": "its.putra.workspace@gmail.com",

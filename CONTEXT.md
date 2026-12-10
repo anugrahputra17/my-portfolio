@@ -38,9 +38,11 @@ portfolio/
 │   ├── app/
 │   │   ├── globals.css              # Tailwind v4, custom theme, animations
 │   │   ├── layout.tsx               # Root layout (passthrough)
+│   │   ├── api/contact/route.ts     # Contact form handler (Resend)
 │   │   └── [locale]/
 │   │       ├── layout.tsx           # Locale layout (fonts, Providers, Navbar, Footer)
 │   │       ├── page.tsx             # Homepage SPA (all sections assembled)
+│   │       ├── blog/page.tsx        # Blog index
 │   │       ├── blog/[slug]/page.tsx # Blog detail page (MDX)
 │   │       └── projects/[slug]/
 │   │           └── page.tsx         # Project detail page (MDX)
@@ -57,6 +59,7 @@ portfolio/
 │   │   ├── ProjectsSection.tsx      # Featured case studies
 │   │   ├── ExperienceSection.tsx    # Timeline (4 entries)
 │   │   ├── CertificationsSection.tsx# 8 cert badges
+│   │   ├── ContactForm.tsx         # Contact form (POST /api/contact)
 │   │   └── CTASection.tsx           # CTA with email link
 │   ├── content/
 │   │   ├── blog/                    # 2 MDX blog posts
@@ -66,7 +69,8 @@ portfolio/
 │   │   ├── request.ts               # Server-side message loader
 │   │   └── navigation.ts            # Link, redirect, usePathname, useRouter
 │   ├── lib/
-│   │   └── content.ts              # MDX content loader with frontmatter parser
+│   │   ├── content.ts              # MDX content loader with frontmatter parser
+│   │   └── analytics.ts            # Vercel Analytics event helper
 │   ├── messages/
 │   │   ├── en.json                  # English translations
 │   │   └── id.json                  # Indonesian translations
@@ -91,8 +95,10 @@ portfolio/
 | Route | File | Description |
 |---|---|---|
 | `/[locale]` | `src/app/[locale]/page.tsx` | Homepage SPA, 7 sections |
+| `/[locale]/blog` | `src/app/[locale]/blog/page.tsx` | Blog index |
 | `/[locale]/blog/[slug]` | `src/app/[locale]/blog/[slug]/page.tsx` | Blog detail |
 | `/[locale]/projects/[slug]` | `src/app/[locale]/projects/[slug]/page.tsx` | Project detail |
+| `/api/contact` | `src/app/api/contact/route.ts` | Contact form handler (Resend) |
 
 Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#experience` `#certifications` `#contact`
 
@@ -115,8 +121,17 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 ## Content Management
 - **MDX files** stored in `src/content/{blog,projects}/`
 - **Runtime loading** via `src/lib/content.ts` (uses `fs.readFileSync`)
-- **Frontmatter format:** YAML-style between `---` markers
+- **Frontmatter format:** YAML-style between `---` markers (quotes are stripped by the parser)
 - **Rendering:** `next-mdx-remote/rsc` (`MDXRemote`) with Tailwind prose classes
+
+## Environment Variables (Contact Form)
+See `.env.example`. Without `RESEND_API_KEY` the form still renders and returns a clear fallback message with the email address.
+- `RESEND_API_KEY` — API key from https://resend.com/api-keys
+- `CONTACT_TO_EMAIL` — defaults to `its.putra.workspace@gmail.com`
+- `CONTACT_FROM_EMAIL` — verified sender; `onboarding@resend.dev` only delivers to the Resend account email
+
+## Analytics Events
+Custom events sent via `src/lib/analytics.ts`: `cv_download`, `email_click`, `project_open`, `contact_submit`.
 
 ---
 
@@ -139,6 +154,8 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 - **Middleware** configured for i18n routing
 - **CV download** available at `/cv.pdf`
 - **Analytics** installed via `@vercel/analytics` (active after deploying to Vercel)
+- **Blog index** at `/[locale]/blog`, linked from navbar and footer
+- **Contact form** at `#contact` posting to `/api/contact` (Resend); falls back to email link when `RESEND_API_KEY` is missing
 
 ---
 
@@ -173,6 +190,14 @@ Sections on homepage (by `id`): `#home` `#about` `#expertise` `#projects` `#expe
 - Nomor telepon dihapus dari CTA dan dari `messages/{en,id}.json`.
 - Menginstall `@vercel/analytics` dan menambahkan `<Analytics />` di `src/app/[locale]/layout.tsx`.
 - Analytics hanya mengumpulkan data setelah deploy ke Vercel; aktifkan Web Analytics di dashboard Vercel.
+
+### Session Des 2026 — Fase 1
+- Menambahkan **contact form** (`ContactForm.tsx` + `POST /api/contact`) dengan validasi, honeypot, dan rate limit sederhana; pengiriman email memakai Resend (env `RESEND_API_KEY`).
+- Menambahkan **blog index** `/[locale]/blog` dan link Blog di navbar + footer; tanggal & judul kini diformat bersih (parser frontmatter diperbaiki).
+- CTA dirombak menjadi dua kolom: informasi kontak + form.
+- Menambahkan **event tracking** Vercel Analytics: `cv_download`, `email_click`, `project_open`, `contact_submit`.
+- Email kontak: `its.putra.workspace@gmail.com`; nomor telepon tidak ditampilkan.
+- Memperbaiki `DYNAMIC_SERVER_USAGE` pada halaman detail: `[locale]/layout.tsx` kini memanggil `setRequestLocale(locale)` lalu `getMessages({ locale })`, dan halaman detail blog memakai `params.locale` + `getTranslations({ locale })`.
 
 ---
 

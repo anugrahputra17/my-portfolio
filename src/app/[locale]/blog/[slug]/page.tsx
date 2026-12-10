@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getBlogPost, getBlogSlugs } from "@/lib/content";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateStaticParams() {
@@ -13,19 +14,28 @@ export async function generateStaticParams() {
 }
 
 export default async function BlogDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
+
+  const t = await getTranslations({ locale, namespace: "blog" });
+  const formattedDate = post.meta.date
+    ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(post.meta.date))
+    : null;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-32 sm:px-6 lg:px-8">
       <div className="mb-8">
         <Link
-          href="/"
+          href="/blog"
           className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 transition-colors hover:text-emerald-400"
         >
           <span className="material-symbols-outlined text-base">arrow_back</span>
-          Back to home
+          {t("backToBlog")}
         </Link>
       </div>
 
@@ -45,9 +55,9 @@ export default async function BlogDetailPage({ params }: Props) {
             {post.meta.title}
           </h1>
           <p className="mt-2 text-gray-600 dark:text-gray-400">{post.meta.description}</p>
-          {post.meta.date && (
+          {formattedDate && (
             <p className="mt-2 font-mono text-xs text-gray-500">
-              {post.meta.date}
+              {formattedDate}
             </p>
           )}
         </div>

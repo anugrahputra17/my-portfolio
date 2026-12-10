@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 export function Footer() {
   const t = useTranslations();
@@ -22,6 +23,12 @@ export function Footer() {
           <p className="text-xs text-gray-500">{t("footer.copyright")}</p>
         </div>
         <div className="flex items-center gap-6">
+          <Link
+            href="/blog"
+            className="text-xs text-gray-500 transition-colors hover:text-gray-900 dark:hover:text-white"
+          >
+            {t("nav.blog")}
+          </Link>
           <a
             href="https://www.linkedin.com/in/muhammad-anugrah-putra-739a6515a/"
             target="_blank"

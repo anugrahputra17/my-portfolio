@@ -5,6 +5,7 @@
     "projects": "Proyek",
     "experience": "Pengalaman",
     "certifications": "Sertifikasi",
+    "blog": "Blog",
     "contact": "Hubungi Saya"
   },
   "hero": {
@@ -153,10 +154,35 @@
       { "title": "Belajar Dasar Git dengan Github", "issuer": "Diterbitkan 2022" }
     ]
   },
+  "blog": {
+    "label": "06. TULISAN",
+    "title": "Catatan & Insight",
+    "subtitle": "Pelajaran praktis tentang quality assurance, manajemen proyek, dan membangun perangkat lunak yang lebih baik.",
+    "readMore": "Baca artikel",
+    "backToHome": "Kembali ke beranda",
+    "backToBlog": "Kembali ke blog",
+    "empty": "Belum ada artikel yang dipublikasikan."
+  },
+  "contactForm": {
+    "title": "Kirim pesan",
+    "name": "Nama",
+    "namePlaceholder": "Nama Anda",
+    "email": "Email",
+    "emailPlaceholder": "anda@perusahaan.com",
+    "message": "Pesan",
+    "messagePlaceholder": "Ceritakan tentang peran, proyek, atau peluang yang Anda tawarkan...",
+    "submit": "Kirim Pesan",
+    "sending": "Mengirim...",
+    "success": "Pesan terkirim. Terima kasih — saya biasanya membalas dalam 24 jam.",
+    "sendAnother": "Kirim pesan lain",
+    "invalid": "Mohon isi semua kolom dengan email yang valid.",
+    "error": "Terjadi kesalahan. Silakan coba lagi atau email saya langsung.",
+    "notConfigured": "Form kontak belum terhubung. Silakan email saya langsung di",
+    "note": "Lebih suka email? Hubungi saya langsung di"
+  },
   "cta": {
     "title": "Siap untuk mengoptimalkan kualitas perangkat lunak Anda?",
-    "subtitle": "Saat ini bekerja sebagai Software QA di Bank BRI dan terbuka untuk peluang QA, otomatisasi pengujian, serta konsultasi IT. Mari diskusikan bagaimana saya dapat membawa presisi pada infrastruktur teknis Anda.",
-    "button": "Kirim Pesan"
+    "subtitle": "Saat ini bekerja sebagai Software QA di Bank BRI dan terbuka untuk peluang QA, otomatisasi pengujian, serta konsultasi IT. Mari diskusikan bagaimana saya dapat membawa presisi pada infrastruktur teknis Anda."
   },
   "contactInfo": {
     "email": "its.putra.workspace@gmail.com",

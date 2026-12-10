@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/core/ThemeToggle";
 import { LanguageSwitcher } from "@/components/core/LanguageSwitcher";
 
@@ -53,6 +54,12 @@ export function Navbar() {
               {t(`nav.${link}`)}
             </a>
           ))}
+          <Link
+            href="/blog"
+            className="text-base font-medium text-gray-400 transition-colors duration-300 hover:text-emerald-400"
+          >
+            {t("nav.blog")}
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
@@ -95,6 +102,13 @@ export function Navbar() {
                 {t(`nav.${link}`)}
               </a>
             ))}
+            <Link
+              href="/blog"
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-lg px-3 py-2 text-base font-medium text-gray-400 transition-colors hover:text-emerald-400"
+            >
+              {t("nav.blog")}
+            </Link>
             <a
               href="#contact"
               onClick={(e) => handleNav(e, "contact")}

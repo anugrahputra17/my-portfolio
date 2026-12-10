@@ -1,4 +1,4 @@
-import { getLocale, getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/components/core/Providers";
 import { Navbar } from "@/components/layout/Navbar";
@@ -24,9 +24,14 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({ children }: Props) {
-  const locale = await getLocale();
-  const messages = await getMessages();
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
+
+  // Enables static rendering: without this, next-intl reads request headers
+  // and every nested page throws DYNAMIC_SERVER_USAGE during prerendering.
+  setRequestLocale(locale);
+
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale} suppressHydrationWarning>
